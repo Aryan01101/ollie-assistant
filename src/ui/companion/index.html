@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Ollie companion</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../common.css">
+<style>
+  html, body { background: transparent; overflow: hidden; }
+  #box { position: absolute; inset: var(--space-2); display: flex; flex-direction: column; background: var(--surface);
+         border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-panel); overflow: hidden; }
+
+  /* header */
+  header { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-3) var(--space-2) var(--space-4); }
+  .who { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); align-items: center; }
+  .who b { font-size: var(--text-lg); line-height: var(--lh-lg); font-weight: var(--weight-head); }
+  #dot { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-full); background: var(--text-3); grid-row: span 2; }
+  #dot.work { background: var(--accent); } #dot.wait { background: var(--warn); }
+  #now { grid-column: 2; color: var(--text-2); font-size: var(--text-xs); line-height: var(--lh-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* segmented control */
+  nav { display: flex; gap: var(--space-1); margin: 0 var(--space-3) var(--space-2); padding: var(--space-1); background: var(--bg); border: 1px solid var(--separator); border-radius: var(--radius-md); }
+  nav button { flex: 1; min-height: calc(var(--space-6) + var(--space-1)); border-color: transparent; background: none; color: var(--text-2); border-radius: var(--radius-sm); }
+  nav button:hover { background: var(--hover); color: var(--text); border-color: transparent; }
+  nav button[aria-selected="true"] { background: var(--selected); color: var(--text); border-color: var(--border); }
+  .badge { min-width: var(--space-5); padding: 0 var(--space-1); border-radius: var(--radius-full); background: var(--warn); color: var(--on-accent);
+           font-size: var(--text-xs); line-height: var(--lh-xs); font-weight: var(--weight-head); font-variant-numeric: tabular-nums; }
+
+  main { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2) var(--space-4) var(--space-4); border-top: 1px solid var(--separator); }
+  section { display: flex; flex-direction: column; gap: var(--space-3); }
+  h2 { margin: var(--space-2) 0 0; font-size: var(--text-xs); line-height: var(--lh-xs); font-weight: var(--weight-label); color: var(--text-2); }
+  .card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3); background: var(--raised); }
+  .row { display: flex; gap: var(--space-2); align-items: center; }
+  .empty { color: var(--text-2); padding: var(--space-6) var(--space-4); text-align: center; }
+
+  /* Now: approvals */
+  #cards { display: flex; flex-direction: column; gap: var(--space-2); }
+  .appr .sum { font-weight: var(--weight-label); overflow-wrap: anywhere; }
+  .appr .det { margin: var(--space-1) 0 var(--space-3); color: var(--text-3); font-size: var(--text-xs); line-height: var(--lh-xs); overflow-wrap: anywhere; }
+  .appr .row { justify-content: flex-end; }
+
+  /* Now: today's tasks, compact */
+  #today { display: flex; flex-direction: column; }
+  .task { display: flex; gap: var(--space-2); align-items: center; padding: var(--space-2) 0; }
+  .task + .task { border-top: 1px solid var(--separator); }
+  .task > div { flex: 1; min-width: 0; }
+  .task b { display: block; font-weight: var(--weight-label); overflow-wrap: anywhere; }
+  .task small { display: block; color: var(--text-2); font-size: var(--text-xs); line-height: var(--lh-xs); }
+  .task.closed b { color: var(--text-2); font-weight: var(--weight-text); }
+  .task .state { color: var(--text-2); font-size: var(--text-xs); line-height: var(--lh-xs); }
+  .task .state.ok { color: var(--ok); }
+  .daysum { color: var(--text-2); font-size: var(--text-xs); line-height: var(--lh-xs); margin-bottom: var(--space-1); }
+
+  /* Chat */
+  #chatlog { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-2); }
+  .msg.me, .say.me { align-self: flex-end; max-width: 85%; background: var(--accent-bg); border: 1px solid var(--accent-6); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); overflow-wrap: anywhere; }
+  .msg.ollie { color: var(--text); overflow-wrap: anywhere; }
+  .msg.pending { color: var(--text-2); }
+  footer { padding: var(--space-3); border-top: 1px solid var(--separator); display: flex; gap: var(--space-2); }
+  footer input { flex: 1; min-width: 0; }
+
+  textarea, input:not([type=radio]):not([type=checkbox]), select { width: 100%; }
+</style>
+</head>
+<body>
+<div id="box" role="dialog" aria-label="Ollie">
+  <header>
+    <div class="who"><span id="dot" aria-hidden="true"></span><b>Ollie</b><span id="now" aria-live="polite"></span></div>
+    <button id="hub" title="Open the full hub">Open hub</button>
+    <button id="x" class="ghost icon" aria-label="Close" title="Close (Esc)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <nav role="tablist" aria-label="Companion">
+    <button role="tab" id="t-now" aria-controls="p-now" aria-selected="true">Now <span id="badge" class="badge" hidden></span></button>
+    <button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" tabindex="-1">Chat</button>
+  </nav>
+  <main>
+    <section id="p-now" role="tabpanel" aria-labelledby="t-now">
+      <h2 id="todayhead">Today</h2>
+      <div id="today" aria-live="polite" aria-labelledby="todayhead"></div>
+      <h2 id="needs">Needs you</h2>
+      <div id="cards" aria-live="polite" aria-labelledby="needs"></div>
+    </section>
+    <section id="p-chat" role="tabpanel" aria-labelledby="t-chat" hidden>
+      <div id="chatlog" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer id="chatbar" hidden><input id="q" name="message" placeholder="Ask Ollie anything…" aria-label="Message Ollie" autocomplete="off"><button id="send" class="primary">Send</button></footer>
+</div>
+<script type="module" src="companion.mjs"></script>
+</body>
+</html>

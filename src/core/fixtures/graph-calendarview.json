@@ -1,0 +1,15 @@
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('me')/calendarView(start,end,isAllDay,showAs,isCancelled)",
+ "value": [
+  { "@odata.etag": "W/\"1\"", "id": "AAMk1", "isAllDay": false, "isCancelled": false, "showAs": "busy",
+    "start": { "dateTime": "2027-01-04T01:00:00.0000000", "timeZone": "UTC" }, "end": { "dateTime": "2027-01-04T03:00:00.0000000", "timeZone": "UTC" } },
+  { "@odata.etag": "W/\"2\"", "id": "AAMk2", "isAllDay": false, "isCancelled": false, "showAs": "tentative",
+    "start": { "dateTime": "2027-01-04T06:00:00.0000000", "timeZone": "UTC" }, "end": { "dateTime": "2027-01-04T07:00:00.0000000", "timeZone": "UTC" } },
+  { "@odata.etag": "W/\"3\"", "id": "AAMk3", "isAllDay": false, "isCancelled": true, "showAs": "busy",
+    "start": { "dateTime": "2027-01-04T08:00:00.0000000", "timeZone": "UTC" }, "end": { "dateTime": "2027-01-04T09:00:00.0000000", "timeZone": "UTC" } },
+  { "@odata.etag": "W/\"4\"", "id": "AAMk4", "isAllDay": false, "isCancelled": false, "showAs": "free",
+    "start": { "dateTime": "2027-01-04T10:00:00.0000000", "timeZone": "UTC" }, "end": { "dateTime": "2027-01-04T11:00:00.0000000", "timeZone": "UTC" } },
+  { "@odata.etag": "W/\"5\"", "id": "AAMk5", "isAllDay": true, "isCancelled": false, "showAs": "oof",
+    "start": { "dateTime": "2027-01-05T00:00:00.0000000", "timeZone": "UTC" }, "end": { "dateTime": "2027-01-06T00:00:00.0000000", "timeZone": "UTC" } }
+ ]
+}

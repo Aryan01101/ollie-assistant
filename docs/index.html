@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ollie: a customizable desktop assistant for Windows</title>
+  <meta name="description" content="Ollie is an always-on, Jarvis-style desktop assistant for Windows with a pet companion, a quick bar, Claude Code agents, local models and plugins.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="#top">Ollie</a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#configure">Configure</a></li>
+        <li><a href="#plugins">Plugins</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/Aryan01101/ollie">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-text">
+        <h1>Your own always-on desktop assistant.</h1>
+        <p class="lead">Ollie lives in your tray with a small pet on the desktop. Press <kbd>Ctrl</kbd>+<kbd>Space</kbd>, ask, and it chats on a local model or hands the work to Claude Code agents, asking you before anything risky. Rename it, restyle it, switch features on and off, add commands with plugins.</p>
+        <p class="cta">
+          <a class="btn primary" href="https://github.com/Aryan01101/ollie">View on GitHub</a>
+          <a class="btn" href="#install">Install</a>
+        </p>
+        <p class="small">Windows 10/11 · Electron · MIT licence</p>
+      </div>
+      <svg class="pet" viewBox="0 0 200 200" role="img" aria-labelledby="pet-title">
+        <title id="pet-title">Ollie, a round blob-shaped pet with big eyes, waving</title>
+        <ellipse cx="100" cy="178" rx="58" ry="9" class="pet-shadow"/>
+        <path class="pet-body" d="M100 34c40 0 66 34 66 78 0 38-22 60-66 60s-66-22-66-60c0-44 26-78 66-78z"/>
+        <path class="pet-shine" d="M66 70c8-14 22-22 36-24" fill="none" stroke-width="7" stroke-linecap="round"/>
+        <g class="pet-eyes">
+          <ellipse cx="78" cy="104" rx="11" ry="14" class="eye"/>
+          <ellipse cx="122" cy="104" rx="11" ry="14" class="eye"/>
+          <circle cx="82" cy="99" r="4" class="glint"/>
+          <circle cx="126" cy="99" r="4" class="glint"/>
+        </g>
+        <ellipse cx="62" cy="128" rx="9" ry="5" class="cheek"/>
+        <ellipse cx="138" cy="128" rx="9" ry="5" class="cheek"/>
+        <path d="M90 130q10 10 20 0" fill="none" class="mouth" stroke-width="4" stroke-linecap="round"/>
+        <path class="pet-arm" d="M164 112q22-14 18-38" fill="none" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+    <section class="wrap" id="features" aria-labelledby="features-h">
+      <h2 id="features-h">What it does</h2>
+      <ul class="cards">
+        <li class="card"><h3>Quick bar and chat</h3><p>A hotkey opens a bar anywhere. Plain chat runs on your local model; <code>pc &lt;task&gt;</code> starts a mission.</p></li>
+        <li class="card"><h3>Agents on Claude Code</h3><p>A planner splits a request into tasks and runs Claude Code agents, each on a card you can watch, stop or continue.</p></li>
+        <li class="card"><h3>You approve the risky parts</h3><p>Every tool call passes a guard. Deletes, elevation and edits to Ollie itself are blocked; risky calls wait for your yes.</p></li>
+        <li class="card"><h3>A pet companion</h3><p>A small desktop pet whose face and colour follow what Ollie is doing. Recolour it or hide it.</p></li>
+        <li class="card"><h3>Local models</h3><p>Chat and screen glances run on Ollama models you pick. Ollie steps aside while your heavy apps or games run.</p></li>
+        <li class="card"><h3>Day planning</h3><p>Goals, a daily plan, gentle nudges, an evening closeout and a focus coach.</p></li>
+        <li class="card"><h3>Optional reach</h3><p>Outlook mail and calendar with your own app id, a phone web app, and a WhatsApp bridge. All off until you turn them on.</p></li>
+        <li class="card"><h3>Plugins</h3><p>Drop a folder with an <code>index.mjs</code> in your plugins folder to add your own commands.</p></li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="configure" aria-labelledby="configure-h">
+      <h2 id="configure-h">Make it yours</h2>
+      <p>One file, <code>%APPDATA%\Ollie\config.json</code>, controls the name, hotkey, command word, persona, models, folders and which features run. Every key is optional. No secrets go in it: sign-in tokens are encrypted with Windows DPAPI, and GitHub uses your own <code>gh auth login</code>.</p>
+      <pre><code>{
+  "assistant": {
+    "name": "Jarvis",
+    "hotkey": "Alt+J",
+    "commandPrefix": "pc",
+    "callUser": "sir",
+    "persona": "Dry wit. Very brief."
+  },
+  "models": { "local": { "chat": "qwen3:8b", "vision": "qwen2.5vl:7b" } },
+  "features": { "mail": false, "whatsapp": false, "scout": false },
+  "pet": { "color": "#7dd3fc" },
+  "yield": { "heavyApps": ["blender.exe"] }
+}</code></pre>
+    </section>
+
+    <section class="wrap" id="plugins" aria-labelledby="plugins-h">
+      <h2 id="plugins-h">Add a command in a few lines</h2>
+      <p>Save this as <code>%APPDATA%\Ollie\plugins\hello\index.mjs</code>, restart Ollie, then type <code>pc hello Sam</code>. Plugins run inside Ollie with your full rights, so install only code you have read.</p>
+      <pre><code>export default {
+  description: 'Says hello: pc hello &lt;name&gt;',
+  commands: {
+    hello: { help: 'pc hello &lt;name&gt;', run: (arg) =&gt; `Hello, ${arg || 'there'}!` },
+  },
+  onStart(api) { api.log('ready'); },
+};</code></pre>
+    </section>
+
+    <section class="wrap" id="install" aria-labelledby="install-h">
+      <h2 id="install-h">Install</h2>
+      <ol class="steps">
+        <li>Install <strong>Node.js 24+</strong> and the <strong>Claude Code CLI</strong>, and sign in to it. Optional: <strong>Ollama</strong> (then <code>ollama pull qwen3:8b</code>) and the GitHub CLI.</li>
+        <li>Get the code and install it. Install scripts must be allowed: Electron's postinstall downloads its binary.
+          <pre><code>git clone https://github.com/Aryan01101/ollie.git
+cd ollie\src
+npm ci</code></pre></li>
+        <li>Copy <code>config.example.json</code> to <code>%APPDATA%\Ollie\config.json</code> and change what you like.</li>
+        <li>Run it: <code>npm start</code>. Press <kbd>Ctrl</kbd>+<kbd>Space</kbd>.</li>
+      </ol>
+      <p class="note"><strong>WhatsApp:</strong> the bridge uses the unofficial Baileys library. Accounts that use it can be banned, so it is off by default.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Ollie is open source under the MIT licence. <a href="https://github.com/Aryan01101/ollie">Source, issues and docs on GitHub</a>.</p>
+  </footer>
+</body>
+</html>

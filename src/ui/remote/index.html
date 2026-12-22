@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="theme-color" content="#111113">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ollie">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Ollie</title>
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" href="/app/icon.png">
+<link rel="apple-touch-icon" href="/app/icon.png">
+<link rel="stylesheet" href="/app/tokens.css">
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<div id="updated" class="updated" role="status" hidden>Ollie updated <button id="reload" class="primary">Reload</button></div>
+<header><img src="/app/icon.png" alt="" width="28" height="28"><b>Ollie</b><span id="lv" class="pill" hidden></span></header>
+
+<form id="gate" hidden>
+  <h1>Link this device</h1>
+  <p>On the PC, open Ollie's hub, Settings, Phone and other devices, and press Copy token. Paste it here once; this device keeps it.</p>
+  <label>Token<input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required minlength="32"></label>
+  <p id="gateerr" class="err" role="alert"></p>
+  <button class="primary">Link</button>
+</form>
+
+<main id="app" hidden>
+  <section id="p-today" aria-labelledby="t-today">
+    <p id="daysub" class="sub"></p>
+    <ol id="tasks" class="list"></ol>
+    <div class="row"><button id="busy">I'm busy today</button><button id="free">I have free time</button></div>
+  </section>
+  <section id="p-needs" aria-labelledby="t-needs" hidden><div id="cards" class="list"></div></section>
+  <section id="p-chat" aria-labelledby="t-chat" hidden>
+    <div id="thread" class="thread" aria-live="polite"></div>
+    <form id="chatform" class="chatbar"><input id="q" placeholder="Message Ollie, or pc today" autocomplete="off" maxlength="2000" aria-label="Message"><button class="primary">Send</button></form>
+  </section>
+  <section id="p-level" aria-labelledby="t-level" hidden>
+    <div class="card"><b id="lvbig"></b><progress id="xp" max="1" value="0"></progress><small id="xptext"></small></div>
+    <div class="card"><b id="rank"></b><small id="next"></small></div>
+    <dl id="stats" class="stats"></dl>
+  </section>
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+  <p class="foot"><a href="#" id="forget">Forget this device</a></p>
+</main>
+
+<nav id="tabs" role="tablist" hidden>
+  <button role="tab" id="t-today" aria-controls="p-today" aria-selected="true">Today</button>
+  <button role="tab" id="t-needs" aria-controls="p-needs" aria-selected="false">Needs you <span id="badge" class="badge" hidden></span></button>
+  <button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false">Chat</button>
+  <button role="tab" id="t-level" aria-controls="p-level" aria-selected="false">Level</button>
+</nav>
+<script type="module" src="/app/app.js"></script>
+</body>
+</html>

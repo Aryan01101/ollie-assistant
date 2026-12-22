@@ -1,0 +1,44 @@
+{
+  "name": "ollie",
+  "version": "0.1.0",
+  "description": "Always-on desktop assistant: a Jarvis-style agent with a desktop pet",
+  "license": "MIT",
+  "type": "module",
+  "main": "main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"core/*.test.mjs\" \"hooks/*.test.mjs\"",
+    "smoke": "node e2e/main-smoke.mjs",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "local.ollie",
+    "productName": "Ollie",
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "files": [
+      "**/*",
+      "!**/*.test.mjs",
+      "!core/fixtures/**",
+      "!dist/**",
+      "!ui/mock-ollie.mjs"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "asar": false
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "baileys": "^7.2.2",
+    "pino": "^10.4.0",
+    "qrcode": "^1.5.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

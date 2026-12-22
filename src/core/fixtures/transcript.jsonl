@@ -1,0 +1,18 @@
+{"type":"ai-title","aiTitle":"Old title","sessionId":"s1"}
+{"type":"user","isSidechain":false,"isMeta":true,"message":{"role":"user","content":"<local-command-caveat>Caveat</local-command-caveat>"},"timestamp":"2026-12-15T09:00:00.000Z","sessionId":"s1"}
+{"type":"user","isSidechain":false,"message":{"role":"user","content":"first question"},"timestamp":"2026-12-15T09:00:01.000Z","sessionId":"s1"}
+{"type":"assistant","isSidechain":false,"message":{"role":"assistant","content":[{"type":"text","text":"first answer"}]},"timestamp":"2026-12-15T09:00:05.000Z","sessionId":"s1"}
+{"type":"system","subtype":"turn_duration","durationMs":4000,"timestamp":"2026-12-15T09:00:05.100Z","sessionId":"s1"}
+{"type":"user","isSidechain":false,"promptSource":"typed","message":{"role":"user","content":"build the sales report for Q3"},"timestamp":"2026-12-15T10:00:00.000Z","sessionId":"s1"}
+{"type":"attachment","attachment":{"type":"x"},"timestamp":"2026-12-15T10:00:00.100Z","sessionId":"s1"}
+{"type":"api-request-blob","sessionId":"s1","hash":"h","message":{"role":"user","content":[{"type":"text","text":"not a prompt"}]}}
+{"type":"assistant","isSidechain":false,"message":{"role":"assistant","content":[{"type":"thinking","thinking":"hmm"}]},"timestamp":"2026-12-15T10:00:02.000Z","sessionId":"s1"}
+{"type":"assistant","isSidechain":false,"message":{"role":"assistant","content":[{"type":"text","text":"Starting."},{"type":"tool_use","id":"t1","name":"Bash","input":{"command":"ls"}}]},"timestamp":"2026-12-15T10:00:03.000Z","sessionId":"s1"}
+{"type":"user","isSidechain":false,"message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":"ok"}]},"timestamp":"2026-12-15T10:00:04.000Z","sessionId":"s1"}
+{"type":"user","isSidechain":false,"message":{"role":"user","content":"<command-name>/model</command-name>"},"timestamp":"2026-12-15T10:01:00.000Z","sessionId":"s1"}
+{"type":"user","isSidechain":false,"isCompactSummary":true,"message":{"role":"user","content":"This session is being continued from a previous conversation."},"timestamp":"2026-12-15T10:02:00.000Z","sessionId":"s1"}
+{"type":"user","isSidechain":true,"message":{"role":"user","content":"subagent prompt"},"timestamp":"2026-12-15T10:03:00.000Z","sessionId":"s1"}
+{"type":"assistant","isSidechain":true,"message":{"role":"assistant","content":[{"type":"text","text":"subagent answer"}]},"timestamp":"2026-12-15T10:04:00.000Z","sessionId":"s1"}
+{"type":"ai-title","aiTitle":"Sales report Q3","sessionId":"s1"}
+{"type":"assistant","isSidechain":false,"message":{"role":"assistant","content":[{"type":"text","text":"Report done: 42 rows, saved to report.html."}]},"timestamp":"2026-12-15T10:05:30.000Z","sessionId":"s1"}
+{"type":"system","subtype":"stop_hook_summary","timestamp":"2026-12-15T10:05:31.000Z","sessionId":"s1"}

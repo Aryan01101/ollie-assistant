@@ -1,0 +1,10 @@
+{
+  "name": "Ollie",
+  "short_name": "Ollie",
+  "start_url": "/app",
+  "scope": "/app",
+  "display": "standalone",
+  "background_color": "#111113",
+  "theme_color": "#111113",
+  "icons": [{ "src": "/app/icon.png", "sizes": "192x192", "type": "image/png" }]
+}

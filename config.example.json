@@ -1,0 +1,120 @@
+{
+  "_help": "Copy this file to %APPDATA%\\Ollie\\config.json (or point OLLIE_CONFIG at it) and change what you like. Every key is optional: anything left out uses the default shown here. Keys starting with _ are notes. Restart Ollie after a change. No secrets go in this file: tokens are entered in the hub and stored encrypted (Windows DPAPI); GitHub uses your own `gh auth login`.",
+
+  "assistant": {
+    "_help": "Who the assistant is. hotkey is an Electron accelerator (e.g. Control+Space, Alt+J). commandPrefix is the word that marks a command: 'pc status', 'pc stop 3'. callUser is how it addresses you ('' = no name). persona adds tone lines to the built-in persona. mission is the one-line purpose in its identity.",
+    "name": "Ollie",
+    "hotkey": "Control+Space",
+    "commandPrefix": "pc",
+    "callUser": "",
+    "persona": "",
+    "mission": "help the user get their work done and reach their goals"
+  },
+
+  "user": {
+    "_help": "Your profile. github: your login (used to check claims such as merged pull requests; '' = read it from gh). timezone: an IANA name like Europe/London ('' = this PC's zone). You can also edit these in the hub under What Ollie knows.",
+    "name": "",
+    "github": "",
+    "timezone": ""
+  },
+
+  "models": {
+    "_help": "claudePath: the Claude Code CLI ('' = `claude` on PATH, then %USERPROFILE%\\.local\\bin\\claude.exe). Missions use three tiers: fast (haiku), smart (sonnet), best (opus); tiers remaps one to another, e.g. { \"best\": \"smart\" } to never use opus. backlog: the model for the daily goal backlog. local: Ollama models for chat, voice and screen glances (run `ollama pull qwen3:8b` and `ollama pull qwen2.5vl:7b`, or name your own).",
+    "claudePath": "",
+    "tiers": {},
+    "backlog": "haiku",
+    "ollamaUrl": "http://127.0.0.1:11434",
+    "keepAlive": "5m",
+    "local": { "chat": "qwen3:8b", "vision": "qwen2.5vl:7b" }
+  },
+
+  "features": {
+    "_help": "Switch whole features on or off. whatsapp: a linked-device bridge, you scan a QR code on first start and only messages you send to yourself that start with the command prefix are acted on. mail/calendar need microsoft.clientId. scout: background web searches for opportunities (set scout.queries). upgrade/ideas: Ollie edits its own code in a git worktree, tests it and asks before installing (needs a git checkout). fleet: push signed updates to your other machines. remote: the phone/second-computer web app. vision: ambient one-line screen glances by the local vision model. look: 'pc look <question>' about the active window.",
+    "whatsapp": false,
+    "mail": false,
+    "calendar": false,
+    "coach": true,
+    "scout": false,
+    "mind": true,
+    "dayplan": true,
+    "nudges": true,
+    "levels": true,
+    "closeout": true,
+    "upgrade": false,
+    "ideas": false,
+    "fleet": false,
+    "github": true,
+    "projects": true,
+    "look": true,
+    "vision": true,
+    "remote": true,
+    "plugins": true
+  },
+
+  "folders": {
+    "_help": "dataDir: Ollie's private data ('' = %LOCALAPPDATA%\\Ollie\\data; the OLLIE_DATA_DIR environment variable wins). projectsDir: where new missions and projects start ('' = ~/OllieProjects). projectRoots: extra folders scanned for your projects. repo: this git checkout ('' = the folder above src). worktreeRoot: where self-upgrades are built ('' = <repo>-wt).",
+    "dataDir": "",
+    "projectsDir": "",
+    "projectRoots": [],
+    "repo": "",
+    "worktreeRoot": ""
+  },
+
+  "microsoft": {
+    "_help": "Outlook mail and calendar need your OWN Microsoft Entra app (Ollie ships none). 1) https://entra.microsoft.com > App registrations > New registration. 2) Supported account types: personal Microsoft accounts (tenant 'consumers'), or your organisation ('organizations'), or both ('common'). 3) Authentication > Advanced > Allow public client flows: Yes (device-code sign-in, no secret). 4) API permissions > Microsoft Graph > Delegated: offline_access, Mail.Read, Mail.ReadWrite, Calendars.Read (Mail.Send only if you want approved emails sent rather than saved as drafts). 5) Paste the Application (client) ID below, set features.mail / features.calendar to true, then sign in from the hub.",
+    "clientId": "",
+    "tenant": "consumers"
+  },
+
+  "remote": {
+    "_help": "The phone / second-computer web app at /app. host 127.0.0.1 keeps it on this PC; a LAN or VPN address makes Ollie serve HTTPS with a self-signed certificate whose fingerprint the app pins. publicUrl: an https name you already run in front of it (shown instead of the address). The access token is copied from the hub, never put here.",
+    "host": "127.0.0.1",
+    "port": 47821,
+    "publicUrl": ""
+  },
+
+  "pet": {
+    "_help": "The desktop pet. show: start visible. color: a CSS colour for the body ('' = colour follows what it is doing). trackCursor: eyes follow the mouse.",
+    "show": true,
+    "color": "",
+    "trackCursor": true
+  },
+
+  "yield": {
+    "_help": "Ollie stops its local models while these run so they get the memory: heavyApps and games are exe names (e.g. blender.exe) or path fragments (e.g. steamapps\\\\common\\\\). minFreeGb: also yield when free RAM drops below this.",
+    "heavyApps": [],
+    "games": [],
+    "minFreeGb": 6,
+    "resumeAfterMin": 3
+  },
+
+  "coach": {
+    "_help": "First-run defaults for the coach (later changes are made in the hub). blockList: apps closed during a focus block you start yourself; work tools and system processes are never closed. quietHours: [start, end] hours with no nudges.",
+    "blockList": [],
+    "quietHours": [23, 7]
+  },
+
+  "scout": {
+    "_help": "Only with features.scout. location: where to look ('' = anywhere). queries: up to 10 searches. themes: topics for idea scouting. pitch: one line about you for outreach drafts (every draft waits for your approval; nothing is sent without it).",
+    "location": "",
+    "queries": [],
+    "themes": "",
+    "pitch": ""
+  },
+
+  "mind": {
+    "_help": "seedGoals: goals added once on first start, e.g. [{ \"title\": \"Run a 10k\", \"due\": \"2027-06-01\" }]. You can add goals in the hub at any time.",
+    "seedGoals": []
+  },
+
+  "levels": {
+    "_help": "headlineGoals: claim kinds that together unlock the top rank (e.g. [\"release\", \"talk\"]); [] = rank by points only. claimKinds: your own achievement kinds, added to the defaults, e.g. { \"marathon\": { \"label\": \"Marathon finished\", \"tier\": \"major\", \"stat\": \"vitality\" } }. tier: minor, major or headline; stat: knowledge, craft, reach, wealth or vitality.",
+    "headlineGoals": [],
+    "claimKinds": {}
+  },
+
+  "plugins": {
+    "_help": "Plugins live in %APPDATA%\\Ollie\\plugins\\<name>\\index.mjs (see src/plugins/dice for an example). They run inside Ollie with full access, so install only code you have read. disabled: plugin folder names to skip. A plugin's own settings go in a top-level section named after it, e.g. \"dice\": {}.",
+    "disabled": []
+  }
+}

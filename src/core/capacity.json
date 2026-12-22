@@ -1,0 +1,28 @@
+{
+  "caps": { "hubSections": 8, "backgroundLoops": 16, "idleRamMb": 1500 },
+  "neverRetire": ["guard", "yield", "stop", "approvals", "watchdog", "upgrades", "usage", "home"],
+  "features": [
+    { "id": "home", "label": "Home", "section": true, "loops": 0, "usageKeys": ["page:home"] },
+    { "id": "mind", "label": "Mind", "section": true, "loops": 1, "usageKeys": ["page:mind", "page:thoughtlog", "page:chat", "cmd:goals", "cmd:think"] },
+    { "id": "missions", "label": "Missions", "section": true, "loops": 0, "usageKeys": ["page:missions", "page:new", "page:activity", "cmd:new", "cmd:sessions", "cmd:resume", "cmd:more", "cmd:status"] },
+    { "id": "coach", "label": "Coach", "section": true, "loops": 2, "usageKeys": ["page:coach", "page:promise", "page:report", "page:goal", "cmd:promise", "cmd:done", "cmd:drop", "cmd:promises", "cmd:focus", "cmd:report"] },
+    { "id": "scout", "label": "Scout (opportunities and ideas, opt-in)", "section": true, "loops": 1, "usageKeys": ["page:scout", "page:outreach", "page:inbox", "cmd:jobs", "cmd:ideas", "cmd:outbox", "cmd:approve", "cmd:revise", "cmd:replace", "cmd:reject", "cmd:applying"] },
+    { "id": "upgrades", "label": "Upgrades and self-heal", "section": true, "loops": 1, "usageKeys": ["page:upgrades", "page:lab", "page:recovery", "cmd:wishes", "cmd:wish", "cmd:idea", "cmd:idea-ok", "cmd:idea-park", "cmd:idea-no"] },
+    { "id": "ideas", "label": "Idea scorecard and prune", "section": false, "loops": 1, "usageKeys": [] },
+    { "id": "fleet", "label": "Fleet", "section": true, "loops": 0, "usageKeys": ["page:fleet", "page:distribution"] },
+    { "id": "tools", "label": "Tools", "section": true, "loops": 0, "usageKeys": ["page:tools", "page:quick"] },
+    { "id": "projects", "label": "Projects in Chat (scan, open, resume)", "section": false, "loops": 0, "usageKeys": ["page:projects", "act:proj", "act:form-chat"] },
+    { "id": "mail", "label": "Mail", "section": false, "loops": 1, "usageKeys": ["page:mail", "cmd:mail", "cmd:draft"] },
+    { "id": "whatsapp", "label": "WhatsApp", "section": false, "loops": 0, "usageKeys": ["page:whatsapp"] },
+    { "id": "vision", "label": "Vision glances", "section": false, "loops": 1, "usageKeys": ["page:senses"] },
+    { "id": "alarms", "label": "Alarms", "section": false, "loops": 1, "usageKeys": ["bar:alarm", "chat:alarm"] },
+    { "id": "github", "label": "GitHub and project builder", "section": false, "loops": 0, "usageKeys": ["page:github", "cmd:gh"] },
+    { "id": "pet", "label": "Pet window and cursor eyes", "section": false, "loops": 2, "usageKeys": [] },
+    { "id": "approvals", "label": "Approval cards and presence", "section": false, "loops": 1, "usageKeys": ["page:approvals", "cmd:allow", "cmd:deny"] },
+    { "id": "stop", "label": "Stop", "section": false, "loops": 0, "usageKeys": ["cmd:stop"] },
+    { "id": "yield", "label": "Resource yield and system stats", "section": false, "loops": 2, "usageKeys": [] },
+    { "id": "usage", "label": "Usage telemetry", "section": false, "loops": 1, "usageKeys": [] },
+    { "id": "guard", "label": "Guard and pretool hook", "section": false, "loops": 0, "usageKeys": [] },
+    { "id": "watchdog", "label": "Watchdog and boot rescue", "section": false, "loops": 0, "usageKeys": [] }
+  ]
+}

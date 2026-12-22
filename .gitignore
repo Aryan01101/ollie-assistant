@@ -1,0 +1,16 @@
+node_modules/
+data/
+logs/
+known-good/
+src/dist/
+*.bin
+*.pem
+.env
+.work/
+dist/
+config.json
+!config.example.json
+*.log
+.env.*
+.claude/
+*.key

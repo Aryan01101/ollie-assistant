@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Ollie pet</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../common.css">
+<style>
+  html, body { background: transparent; width: 200px; height: 200px; overflow: hidden; user-select: none; }
+  canvas { display: block; }
+  #bubble { position: absolute; left: var(--space-2); right: var(--space-2); top: var(--space-1); display: none; text-align: center; font-size: var(--text-xs); line-height: var(--lh-xs);
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-1) var(--space-2); box-shadow: var(--shadow-panel);
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+  #bubble.show { display: block; }
+  #menu { position: absolute; display: none; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-1); box-shadow: var(--shadow-panel); }
+  #menu.open { display: flex; }
+  #menu button { justify-content: flex-start; min-height: var(--space-6); border: 0; background: none; border-radius: var(--radius-sm); padding: var(--space-1) var(--space-3); font-size: var(--text-xs); line-height: var(--lh-xs); }
+  #menu button:hover, #menu button:focus-visible { background: var(--hover); color: var(--text); }
+</style>
+</head>
+<body>
+<canvas id="pet" width="200" height="200" aria-label="Ollie"></canvas>
+<div id="bubble" role="status"></div>
+<div id="menu" role="menu">
+  <button role="menuitem" data-a="dashboard">Dashboard</button>
+  <button role="menuitem" data-a="pauseAll">Pause all</button>
+  <button role="menuitem" data-a="stopAll">Stop all</button>
+  <button role="menuitem" data-a="hide1h">Hide for 1 h</button>
+</div>
+<script type="module" src="pet.mjs"></script>
+</body>
+</html>
