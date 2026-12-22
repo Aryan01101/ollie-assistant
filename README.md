@@ -33,8 +33,8 @@ Licence: MIT
 ## Install and run
 
 ```powershell
-git clone https://github.com/Aryan01101/ollie.git
-cd ollie\src
+git clone https://github.com/Aryan01101/ollie-assistant.git
+cd ollie-assistant\src
 npm ci
 npm start
 ```
